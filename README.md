@@ -1,76 +1,121 @@
-# ERRROR DE INI
+# CRUD con CodeIgniter 4 y Modales
 
-EN PHP/ php.ini
+Este es un sistema CRUD (Create, Read, Update, Delete) desarrollado con CodeIgniter 4, utilizando modales de Bootstrap para una mejor experiencia de usuario.
 
+## Características
+
+- CRUD completo de estudiantes
+- Interfaz responsive con Bootstrap
+- Modales para crear, editar y eliminar registros
+- Validación de formularios
+- Mensajes de feedback para el usuario
+
+## Requisitos Previos
+
+- PHP 8.1 o superior
+- MySQL 5.7 o superior
+- Composer
+- Apache/Nginx
+- Extensiones PHP requeridas:
+  - intl
+  - mbstring
+  - mysqlnd
+  - json
+
+## Instalación
+
+1. Clonar el repositorio:
+```bash
+git clone https://github.com/JoeTancara/CRUD-CODEIGNITER-4-CON-MODALES.git
+```
+
+2. Instalar dependencias:
+```bash
+composer install
+```
+
+3. Configurar el archivo de entorno:
+   - Copiar `env` a `.env`
+   - Configurar los datos de conexión a la base de datos
+
+4. Crear la base de datos y ejecutar las migraciones:
+```bash
+php spark migrate
+```
+
+## Estructura del Proyecto
+
+- `app/Controllers/Estudiantes.php`: Controlador principal del CRUD
+- `app/Models/EstudianteModel.php`: Modelo para la gestión de estudiantes
+- `app/Views/estudiantes/`: Vistas del sistema
+- `public/css/styles.css`: Estilos personalizados
+
+## Uso
+
+1. Iniciar el servidor de desarrollo:
+```bash
+php spark serve
+```
+
+2. Acceder a la aplicación en:
+```
+http://localhost:8080/estudiantes
+```
+
+## Funcionalidades
+
+- Listado de estudiantes
+- Crear nuevo estudiante
+- Editar información de estudiante
+- Eliminar estudiante
+- Validación de formularios
+- Mensajes de éxito/error
+
+## Solución de Problemas Comunes
+
+### Error de extensión intl
+
+Si encuentras un error relacionado con la extensión intl, asegúrate de:
+
+1. Abrir tu archivo php.ini
+2. Descomentar o agregar la línea:
+```
 extension=intl
+```
+3. Reiniciar tu servidor web
 
+## Comandos Útiles
+
+### Migraciones
+```bash
+# Crear nueva migración
 php spark make:migration NombreTabla
 
-php spark make:migration CreateEstudiantesTable
-
-
+# Ejecutar migraciones
 php spark migrate
 
-php spark serve
+# Revertir última migración
+php spark migrate:rollback
+```
 
+## Tecnologías Utilizadas
 
-# CodeIgniter 4 Framework
+- CodeIgniter 4
+- Bootstrap 5
+- MySQL
+- jQuery
+- SweetAlert2 (para alertas personalizadas)
 
-## What is CodeIgniter?
+## Contribuir
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+Si deseas contribuir al proyecto:
 
-This repository holds the distributable version of the framework.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+1. Haz un Fork
+2. Crea una rama para tu función: `git checkout -b nueva-funcion`
+3. Commit a tus cambios: `git commit -am 'Agrega nueva función'`
+4. Push a la rama: `git push origin nueva-funcion`
+5. Envía un Pull Request
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## Licencia
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
-
-## Important Change with index.php
-
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
-
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
-
-**Please** read the user guide for a better explanation of how CI4 works!
-
-## Repository Management
-
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
-
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
-
-## Contributing
-
-We welcome contributions from the community.
-
-Please read the [*Contributing to CodeIgniter*](https://github.com/codeigniter4/CodeIgniter4/blob/develop/CONTRIBUTING.md) section in the development repository.
-
-## Server Requirements
-
-PHP version 8.1 or higher is required, with the following extensions installed:
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para más detalles.
